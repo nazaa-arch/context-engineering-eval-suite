@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-engineering-eval-suite"
+version = "0.1.0"
+description = "Evaluation and benchmark suite for chunking, prompt packing, and context compression strategies in production LLM pipelines."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Muhammad Naza Firmansyah" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+api = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+]
+
+[project.scripts]
+context-eval = "context_eval.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["context_eval*"]

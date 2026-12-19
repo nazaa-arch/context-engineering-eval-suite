@@ -1,0 +1,34 @@
+{
+  "query": "What is the production failover SLA, Canary rollback threshold, and Redis cache TTL?",
+  "needles": [
+    "FAILOVER_SLA_99_95_PERCENT",
+    "CANARY_ERROR_THRESHOLD_0_8_PERCENT",
+    "REDIS_SESSION_TTL_900_SECONDS"
+  ],
+  "documents": [
+    {
+      "id": "runbook-reliability",
+      "title": "Production Reliability & Incident Runbook",
+      "priority": 3,
+      "content": "# Reliability Overview\nOur distributed inference gateway serves regional traffic across three availability zones with automated health checks every five seconds. Every service emits structured telemetry to OpenTelemetry collectors.\n\n## Failover Policy\nRegional failover triggers automatically when two consecutive synthetic probes fail in the primary zone. The contracted production failover target is FAILOVER_SLA_99_95_PERCENT across rolling thirty-day windows. Regional failover triggers automatically when two consecutive synthetic probes fail in the primary zone.\n\n## Post-Incident Audits\nAfter any severity-one incident, engineering leads publish a blameless timeline within forty-eight hours and verify alert thresholds."
+    },
+    {
+      "id": "deploy-canary",
+      "title": "Progressive Delivery & Canary Playbook",
+      "priority": 2,
+      "content": "# Progressive Rollouts\nAll backend releases roll out through 5%, 25%, 50%, and 100% traffic stages. Dashboards track p95 latency, saturation, and HTTP 5xx rates per deployment revision.\n\n## Rollback Guardrails\nAutomated rollback halts promotion immediately if the canary error budget exceeds CANARY_ERROR_THRESHOLD_0_8_PERCENT over a three-minute window. Operators can also trigger manual rollbacks from the release console. Automated rollback halts promotion immediately if the canary error budget exceeds CANARY_ERROR_THRESHOLD_0_8_PERCENT over a three-minute window.\n\n## Artifact Retention\nContainer images are signed with Cosign and retained for ninety days in the primary registry."
+    },
+    {
+      "id": "caching-architecture",
+      "title": "Session & Prompt Caching Guidelines",
+      "priority": 2,
+      "content": "# Caching Layers\nWe maintain an edge CDN layer for static assets and a regional Redis cluster for low-latency session lookups and semantic prompt caching.\n\n## TTL Configuration\nActive user sessions expire using REDIS_SESSION_TTL_900_SECONDS to balance memory pressure with hit rate. Stale keys are evicted with volatile-lru when cluster memory crosses eighty percent.\n\n## Capacity Planning\nMonthly load tests simulate peak holiday concurrency at 3x baseline traffic."
+    },
+    {
+      "id": "onboarding-notes",
+      "title": "General Team Onboarding Notes",
+      "priority": 1,
+      "content": "# Welcome to Platform Engineering\nNew engineers receive laptop provisioning checklists, VPN setup instructions, and links to weekly architecture office hours. Lunch-and-learn sessions happen every Thursday afternoon and are recorded for async viewing.\n\n## Office Logistics\nBadge access requests are handled by workplace operations. Please update your team directory profile during your first week."
+    }
+  ]
+}

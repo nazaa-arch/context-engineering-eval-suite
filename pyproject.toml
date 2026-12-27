@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "context-engineering-eval-suite"
-version = "0.1.0"
+version = "1.0.0"
 description = "Evaluation and benchmark suite for chunking, prompt packing, and context compression strategies in production LLM pipelines."
 readme = "README.md"
 license = { text = "MIT" }

@@ -45,4 +45,4 @@ __all__ = [
     "score_relevance",
     "sentence_aware_chunker",
 ]
-__version__ = "0.1.0"
+__version__ = "1.0.0"
